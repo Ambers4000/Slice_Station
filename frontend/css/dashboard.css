@@ -6,11 +6,19 @@
 .dashboard-hero {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
-  padding: 24px 24px 32px;
+  gap: 20px;
+  padding: 16px 16px 28px;
   align-items: center;
   position: relative;
   width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .dashboard-hero {
+    gap: 28px;
+    padding: 24px 24px 32px;
+  }
 }
 
 @media (min-width: 900px) {
@@ -26,13 +34,20 @@
   background-color: var(--color-card-bg);
   border: 1.5px solid var(--color-border-warm);
   border-radius: var(--radius-card);
-  padding: 32px 28px;
+  padding: 24px 18px;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
   width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .hero-parchment-box {
+    padding: 32px 28px;
+  }
 }
 
 @media (min-width: 900px) {
