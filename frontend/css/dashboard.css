@@ -441,6 +441,17 @@
   color: #F4ECE0;
 }
 
+.ribbon-line1, .ribbon-line2 {
+  display: inline-block;
+}
+
+@media (max-width: 640px) {
+  .ribbon-line1, .ribbon-line2 {
+    display: block;
+    margin: 2px 0;
+  }
+}
+
 @media (min-width: 768px) {
   .slim-ribbon-heading {
     font-size: 1.7rem;
