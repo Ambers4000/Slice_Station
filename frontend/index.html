@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice Station - Loyalty Rewards</title>
+  <meta name="description" content="Slice Station Neapolitan Pizza Loyalty Rewards Platform. Earn points on every order and redeem free artisanal pizzas!">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <script>
+    // Redirect to Dashboard if logged in, else Login
+    document.addEventListener('DOMContentLoaded', () => {
+      const customer = sessionStorage.getItem('slicestation_customer');
+      if (customer) {
+        window.location.href = 'dashboard.html';
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
+  </script>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; height:100vh;">
+  <div style="text-align:center;">
+    <img src="images/logo.svg" alt="Slice Station Logo" style="height:60px; margin-bottom:16px;">
+    <p style="color: var(--color-primary-dark-green); font-weight:600;">Redirecting to Slice Station Loyalty...</p>
+  </div>
+</body>
+</html>

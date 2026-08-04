@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice Station - Loyalty Login</title>
+  <meta name="description" content="Enter your name and mobile number to unlock exclusive Slice Station pizza rewards.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Site Navigation Header -->
+    <header class="site-header">
+      <a href="login.html" class="brand-logo-box">
+        <img src="images/logo.svg" alt="Slice Station Logo" class="brand-logo-img">
+      </a>
+      <div class="loyalty-badge-box">
+        <svg class="loyalty-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 22h20L12 2z"/>
+          <circle cx="12" cy="11" r="1" fill="currentColor"/>
+          <circle cx="9" cy="16" r="1" fill="currentColor"/>
+          <circle cx="15" cy="16" r="1" fill="currentColor"/>
+        </svg>
+        <span class="loyalty-badge-text">NEAPOLITAN LOYALTY</span>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="auth-hero">
+      <img src="images/hero_pizza_board.jpg" alt="Neapolitan Pizza" class="auth-hero-pizza">
+      <h1>SLICE STATION LOYALTY</h1>
+      <p>Premium pizza deserves premium rewards. Enter your details to start earning!</p>
+    </section>
+
+    <!-- Authentication Card -->
+    <div class="card auth-card">
+      <form id="auth-form" novalidate>
+        <!-- Name Field -->
+        <div class="form-group" id="name-group">
+          <label for="customer-name">Full Name</label>
+          <input type="text" id="customer-name" class="form-control" placeholder="e.g. Marco Rossi" required autocomplete="name">
+          <span class="form-error" id="name-error">Name is required</span>
+        </div>
+
+        <!-- Mobile Number Field -->
+        <div class="form-group" id="mobile-group">
+          <label for="customer-mobile">Mobile Number</label>
+          <div class="mobile-input-wrapper">
+            <span class="country-code">+91</span>
+            <input type="tel" id="customer-mobile" class="form-control" placeholder="10-digit mobile number" maxlength="10" required autocomplete="tel">
+          </div>
+          <span class="form-error" id="mobile-error">Mobile number must be 10 digits</span>
+        </div>
+
+        <!-- Continue Button -->
+        <button type="submit" class="btn btn-cta" id="auth-submit-btn">
+          Continue &rarr;
+        </button>
+      </form>
+    </div>
+
+    <!-- QR Code Scan Section -->
+    <div class="qr-preview-section">
+      <img src="images/qr_code.png" alt="Slice Station Loyalty QR Code">
+      <p style="font-size:0.85rem; color:var(--color-primary-dark-green); font-weight:700;">Scan QR Code at Table</p>
+      <p style="font-size:0.75rem; color:var(--color-text-muted);">https://loyalty.slicestation.in</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="text-align:center; padding:20px; color:var(--color-text-muted); font-size:0.85rem;">
+      <p>&copy; 2026 Slice Station. All rights reserved.</p>
+      <p style="margin-top:4px;"><a href="admin.html" style="color:var(--color-primary-dark-green); font-weight:600;">Admin Portal</a></p>
+    </footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

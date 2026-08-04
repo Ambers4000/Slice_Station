@@ -1,0 +1,860 @@
+/* ==========================================================================
+   Customer Dashboard Styles - Centered Ribbon Text & Aesthetic Ribbon
+   ========================================================================== */
+
+/* Hero Section Grid */
+.dashboard-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: 24px 24px 32px;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .dashboard-hero {
+    grid-template-columns: 1.25fr 0.75fr;
+    padding: 28px 32px 40px;
+    gap: 36px;
+  }
+}
+
+/* Framed Italian Parchment Hero Box */
+.hero-parchment-box {
+  background-color: var(--color-card-bg);
+  border: 1.5px solid var(--color-border-warm);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero-parchment-box {
+    padding: 40px 36px;
+  }
+}
+
+.hero-arched-tagline {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  letter-spacing: 2.5px;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hero-main-title {
+  font-family: var(--font-heading);
+  font-size: 4.2rem;
+  color: var(--color-primary-dark-green);
+  line-height: 0.9;
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero-main-title {
+    font-size: 6.2rem;
+  }
+}
+
+.hero-script-subtitle {
+  font-family: var(--font-decorative);
+  font-size: 2.8rem;
+  color: var(--color-accent-terracotta);
+  line-height: 1;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .hero-script-subtitle {
+    font-size: 4.2rem;
+  }
+}
+
+.hero-bullet-flourish {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 3.5px;
+  color: var(--color-primary-dark-green);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.hero-description-text {
+  font-size: 1.05rem;
+  color: var(--color-text-primary);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+@media (min-width: 900px) {
+  .hero-description-text {
+    font-size: 1.2rem;
+  }
+}
+
+.hero-right-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.hero-pizza-board-img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 20px 46px rgba(20, 48, 23, 0.18);
+  border: 8px solid var(--color-card-bg);
+}
+
+/* Section Header Accent ( ⁝ YOUR POINTS ⁝ ) */
+.section-header-accent {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary-dark-green);
+  letter-spacing: 2.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.section-header-accent::before,
+.section-header-accent::after {
+  content: "⁝";
+  color: var(--color-accent-terracotta);
+  font-size: 1.5rem;
+}
+
+/* Dashboard Cards Grid */
+.dashboard-cards-container {
+  padding: 10px 24px 30px;
+}
+
+.dashboard-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .dashboard-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 1. YOUR POINTS CARD */
+.points-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  justify-content: space-between;
+}
+
+/* Segmented Wheel Ring (5 Slices) */
+.wheel-container {
+  position: relative;
+  width: 185px;
+  height: 185px;
+  margin: 12px auto 18px;
+}
+
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wheel-center-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  background-color: var(--color-card-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.06);
+}
+
+.wheel-center-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.points-display-text {
+  font-family: var(--font-heading);
+  font-size: 3.6rem;
+  color: var(--color-primary-dark-green);
+  line-height: 1;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+}
+
+.points-display-text span.small-pts {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-primary-dark-green);
+  text-transform: lowercase;
+}
+
+.dotted-divider-leaf {
+  width: 100%;
+  border-bottom: 1.5px dotted var(--color-border-warm);
+  margin: 16px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dotted-divider-leaf::after {
+  content: "🌿";
+  position: absolute;
+  background-color: var(--color-card-bg);
+  padding: 0 8px;
+  font-size: 0.9rem;
+}
+
+.points-subnote {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  margin-top: 12px;
+}
+
+/* 2. YOUR REWARDS CARD */
+.rewards-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.reward-pizza-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 6px auto 16px;
+  border: 4px solid var(--color-card-bg);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+}
+
+.reward-count-display {
+  font-family: var(--font-heading);
+  font-size: 3.4rem;
+  color: var(--color-primary-dark-green);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.reward-rule-subtext {
+  font-size: 0.95rem;
+  color: var(--color-accent-terracotta);
+  font-weight: 600;
+  margin-bottom: 38px;
+}
+
+/* 3. HOW IT WORKS SECTION */
+.how-it-works-card {
+  margin: 0 24px 20px;
+  padding: 32px 28px;
+}
+
+.how-it-works-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.how-step-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .how-step-row {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.how-step-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.how-step-icon-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: rgba(155, 180, 150, 0.4);
+  border: 1px solid var(--color-border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.how-step-title {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  color: var(--color-primary-dark-green);
+  line-height: 1.1;
+}
+
+.how-step-title span.highlight-orange {
+  color: var(--color-accent-terracotta);
+}
+
+.how-step-sub {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.how-step-right-note {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  border-left: none;
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  .how-step-right-note {
+    border-left: 1.5px dotted var(--color-border-warm);
+    padding-left: 24px;
+  }
+}
+
+.how-decorative-banner {
+  text-align: center;
+}
+
+.how-banner-script {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--color-accent-terracotta);
+}
+
+.how-banner-main {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary-dark-green);
+  letter-spacing: 1px;
+}
+
+/* Slim Aesthetic Ribbon Footer (Centered Text Bar) */
+.slim-footer-container {
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 24px 28px;
+}
+
+.slim-ribbon-banner {
+  background-color: var(--color-primary-dark-green);
+  color: var(--color-bg-parchment);
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Dead-center text layout */
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(20, 48, 23, 0.15);
+  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+}
+
+@media (min-width: 768px) {
+  .slim-ribbon-banner {
+    padding: 14px 40px;
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+  }
+}
+
+/* Centered Text Box */
+.slim-ribbon-text-box {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Centers text in the middle of the ribbon bar */
+  gap: 12px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.slim-ribbon-heading {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+  color: #F4ECE0;
+}
+
+@media (min-width: 768px) {
+  .slim-ribbon-heading {
+    font-size: 1.7rem;
+  }
+}
+
+.slim-ribbon-script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.8rem;
+  color: #D25427;
+  letter-spacing: 1px;
+}
+
+@media (min-width: 768px) {
+  .slim-ribbon-script {
+    font-size: 2.3rem;
+  }
+}
+
+/* Overlapping BAKED FRESH DAILY Badge in Right Corner */
+.slim-stamp-badge {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid #D25427;
+  background-color: var(--color-card-bg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+}
+
+@media (max-width: 640px) {
+  .slim-stamp-badge {
+    position: static;
+    transform: rotate(-4deg);
+    margin-left: 12px;
+  }
+}
+
+.slim-stamp-badge::before {
+  content: "";
+  position: absolute;
+  top: 3px; left: 3px; right: 3px; bottom: 3px;
+  border: 1px solid #D25427;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.stamp-top-text {
+  font-family: var(--font-heading);
+  font-size: 0.55rem;
+  color: #C85A28;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.stamp-middle-text {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #D25427;
+  line-height: 1;
+  margin: 1px 0;
+}
+
+.stamp-bottom-text {
+  font-family: var(--font-heading);
+  font-size: 0.52rem;
+  color: #C85A28;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Full-Screen Dedicated Premium Celebration Overlay
+   ========================================================================== */
+.celebration-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, rgba(20, 48, 23, 0.94), rgba(10, 24, 12, 0.98));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.celebration-screen.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+  pointer-events: auto !important;
+}
+
+.celebration-card {
+  background: #FFFDF7;
+  border: 3px double var(--color-cta-orange);
+  border-radius: 28px;
+  padding: 36px 28px;
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(210, 84, 39, 0.25);
+  transform: scale(0.85) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.celebration-screen.active .celebration-card {
+  transform: scale(1) translateY(0);
+}
+
+.celebration-pizza-box {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.celebration-pizza-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--color-cta-orange);
+  box-shadow: 0 0 30px rgba(210, 84, 39, 0.5);
+  animation: floatPizza 3s infinite ease-in-out;
+}
+
+@keyframes floatPizza {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.04); }
+}
+
+.sparkle-star {
+  position: absolute;
+  font-size: 1.8rem;
+  pointer-events: none;
+}
+.sparkle-star.s1 { top: -6px; left: -10px; animation: spinStar 3s infinite linear; }
+.sparkle-star.s2 { top: -10px; right: -8px; animation: spinStar 2.5s infinite linear reverse; }
+.sparkle-star.s3 { bottom: 0px; right: -12px; animation: spinStar 3.5s infinite linear; }
+
+@keyframes spinStar {
+  0% { transform: rotate(0deg) scale(0.9); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(0.9); }
+}
+
+.celebration-tag {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: 2.5px;
+  color: var(--color-cta-orange);
+  margin-bottom: 4px;
+}
+
+.celebration-customer-name {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  color: var(--color-primary-dark-green);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.celebration-tagline {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: 22px;
+}
+
+/* Official Reward Ticket */
+.celebration-ticket {
+  background: var(--color-bg-parchment);
+  border: 2px dashed var(--color-cta-orange);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.ticket-header {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+.ticket-code {
+  font-family: monospace, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-primary-dark-green);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.ticket-footer {
+  font-size: 0.76rem;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}
+
+.celebration-cta-btn {
+  width: 100%;
+  height: 52px;
+  background: var(--color-cta-orange);
+  color: #FFFDF7;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(210, 84, 39, 0.4);
+  transition: all 0.25s ease;
+}
+
+.celebration-cta-btn:hover {
+  background: #b8461f;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(210, 84, 39, 0.5);
+}
+
+.congrats-modal-content {
+  max-width: 440px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-border-warm);
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.modal-close-icon {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: rgba(20, 48, 23, 0.08);
+  border: 1.5px solid var(--color-border-warm);
+  color: var(--color-primary-dark-green);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.modal-close-icon:hover {
+  background: var(--color-cta-orange);
+  color: #FFFDF7;
+  border-color: var(--color-cta-orange);
+}
+
+.congrats-pizza-img {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--color-cta-orange);
+  box-shadow: 0 0 25px rgba(210, 84, 39, 0.4);
+  animation: none !important;
+}
+
+.congrats-sparkle {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 1.8rem;
+}
+
+.congrats-tag {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  color: var(--color-cta-orange);
+  margin-bottom: 2px;
+}
+
+.congrats-name {
+  font-family: var(--font-heading);
+  font-size: 2.3rem;
+  color: var(--color-primary-dark-green);
+  line-height: 1.1;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.congrats-subtitle {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-bottom: 18px;
+}
+
+.voucher-box {
+  background-color: var(--color-bg-parchment);
+  border: 1.5px dashed var(--color-cta-orange);
+  border-radius: var(--radius-btn);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.voucher-title {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.voucher-code {
+  font-family: monospace, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-primary-dark-green);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.voucher-sub {
+  font-size: 0.78rem;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+/* Party Popper Confetti Animation Overlay */
+.party-popper-container {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none !important;
+  z-index: 99999 !important;
+  overflow: hidden;
+}
+
+.confetti-particle {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Active Reward Voucher Card Banner (Dashboard Inline) */
+.active-voucher-container {
+  width: 100%;
+  margin: 20px 0 28px;
+  animation: slideDownVoucher 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideDownVoucher {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.voucher-card-inner {
+  background: #FFFDF7;
+  border: 2px dashed var(--color-cta-orange);
+  border-radius: var(--radius-card);
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(210, 84, 39, 0.15);
+}
+
+.voucher-badge-header {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: var(--color-cta-orange);
+  margin-bottom: 4px;
+}
+
+.voucher-main-heading {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary-dark-green);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.voucher-ticket-box {
+  background: var(--color-bg-parchment);
+  border: 1.5px solid var(--color-border-warm);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.ticket-top-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+}
+
+.ticket-code-display {
+  font-family: monospace, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary-dark-green);
+  letter-spacing: 2.5px;
+  margin-bottom: 6px;
+}
+
+.ticket-instruction {
+  font-size: 0.82rem;
+  color: var(--color-text-primary);
+  line-height: 1.35;
+}

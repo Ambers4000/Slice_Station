@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice Station - Admin Portal</title>
+  <meta name="description" content="Admin Dashboard for Slice Station Loyalty Platform. Manage customer points, rewards, and dynamic rules.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body style="background-color:var(--color-bg-parchment);">
+  
+  <div class="admin-container">
+    <!-- Header -->
+    <header class="site-header" style="border-radius: var(--radius-card); margin-bottom: 20px; background-color: var(--color-card-bg); border: 1px solid var(--color-border-warm); padding: 16px 28px;">
+      <a href="admin.html" class="brand-logo-box">
+        <img src="images/logo.svg" alt="Slice Station Logo" class="brand-logo-img">
+      </a>
+      <div class="admin-console-box">
+        <div class="admin-badge-info">
+          <span class="admin-status-dot"></span>
+          <span class="admin-badge-title">ADMIN CONSOLE</span>
+        </div>
+        <div class="admin-box-divider"></div>
+        <button id="admin-logout-btn" class="admin-logout-btn" title="Logout of Admin Console">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>LOGOUT</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. ADMIN LOGIN VIEW -->
+    <div id="admin-login-view" style="max-width: 420px; margin: 40px auto;">
+      <div class="card" style="text-align:center;">
+        <h1 style="font-size:2.2rem; margin-bottom:6px;">ADMIN LOGIN</h1>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:24px;">Enter administrative credentials to access management console.</p>
+        
+        <form id="admin-login-form" autocomplete="off">
+          <div class="form-group" style="text-align:left;">
+            <label for="admin-username">Username</label>
+            <input type="text" id="admin-username" class="form-control" placeholder="Enter Username" required autocomplete="off">
+          </div>
+          <div class="form-group" style="text-align:left;">
+            <label for="admin-password">Password</label>
+            <input type="password" id="admin-password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-cta" style="margin-top:10px;">Sign In to Console &rarr;</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. ADMIN DASHBOARD VIEW -->
+    <div id="admin-dashboard-view" style="display:none;">
+      
+      <!-- KPI Metric Cards Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Total Customers</div>
+          <div class="kpi-value" id="kpi-total-customers">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Total Points Issued</div>
+          <div class="kpi-value" id="kpi-points-issued">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Total Rewards Redeemed</div>
+          <div class="kpi-value" id="kpi-rewards-redeemed">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Eligible Customers</div>
+          <div class="kpi-value" id="kpi-eligible-customers" style="color:var(--color-cta-orange);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Today's New Customers</div>
+          <div class="kpi-value" id="kpi-todays-new">0</div>
+        </div>
+      </div>
+
+      <!-- Customer Management Section -->
+      <div class="admin-toolbar">
+        <h2 style="font-size:1.8rem;">CUSTOMER MANAGEMENT</h2>
+        <div class="admin-search-capsule">
+          <div class="search-icon-wrapper">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <input type="text" id="admin-customer-search" class="admin-search-input" placeholder="Search by name or mobile number..." autocomplete="off">
+          <button type="button" id="admin-search-btn" class="admin-search-btn" title="Search Customers">
+            <span>SEARCH</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer Name</th>
+              <th>Mobile</th>
+              <th>Current Points</th>
+              <th>Available Rewards</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="customers-tbody">
+            <!-- Dynamic Customers Data -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Dynamic Loyalty Rules Configuration -->
+      <div class="settings-card">
+        <h2 style="font-size:1.8rem; margin-bottom:4px;">DYNAMIC LOYALTY RULES</h2>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:20px;">
+          Modify purchase requirements and reward thresholds. Updates apply instantly across the entire platform.
+        </p>
+
+        <form id="loyalty-rules-form">
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="rule-min-purchase">Minimum Purchase (₹)</label>
+              <input type="number" id="rule-min-purchase" class="form-control" min="1" step="1" required>
+            </div>
+            <div class="form-group">
+              <label for="rule-points-earned">Points Per Purchase</label>
+              <input type="number" id="rule-points-earned" class="form-control" min="1" step="1" required>
+            </div>
+            <div class="form-group">
+              <label for="rule-threshold">Reward Threshold Points</label>
+              <input type="number" id="rule-threshold" class="form-control" min="1" step="1" required>
+            </div>
+            <div class="form-group">
+              <label for="rule-reward-name">Reward Name</label>
+              <input type="text" id="rule-reward-name" class="form-control" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-outline" style="max-width:340px; width:auto; padding:0 28px; margin-top:10px; white-space:nowrap;">
+            Save & Update Loyalty Rules
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Account Security & Credentials Configuration -->
+      <div class="settings-card">
+        <h2 style="font-size:1.8rem; margin-bottom:4px;">ADMIN ACCOUNT SECURITY</h2>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; margin-bottom:20px;">
+          Update administrative login username and password for future access.
+        </p>
+
+        <form id="admin-credentials-form">
+          <div class="settings-grid">
+            <div class="form-group">
+              <label for="admin-current-pass">Current Password</label>
+              <input type="password" id="admin-current-pass" class="form-control" placeholder="Current Password" required>
+            </div>
+            <div class="form-group">
+              <label for="admin-new-user">New Username</label>
+              <input type="text" id="admin-new-user" class="form-control" placeholder="New Username (e.g. admin)">
+            </div>
+            <div class="form-group">
+              <label for="admin-new-pass">New Password</label>
+              <input type="password" id="admin-new-pass" class="form-control" placeholder="New Password">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-outline" style="max-width:340px; width:auto; padding:0 28px; margin-top:10px; white-space:nowrap;">
+            Save & Update Admin Credentials
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="text-align:center; padding:20px; color:var(--color-text-muted); font-size:0.85rem;">
+      <p>&copy; 2026 Slice Station Admin Platform.</p>
+      <p style="margin-top:4px;"><a href="login.html" style="color:var(--color-primary-dark-green); font-weight:600;">Customer Portal</a></p>
+    </footer>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

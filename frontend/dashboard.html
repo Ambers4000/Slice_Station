@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice Station - Loyalty Rewards</title>
+  <meta name="description" content="Slice Station Neapolitan Pizza Loyalty Rewards. Earn points and get free regular pizzas!">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Top Site Navigation Header -->
+    <header class="site-header">
+      <a href="dashboard.html" class="brand-logo-box">
+        <img src="images/logo.svg" alt="Slice Station Logo" class="brand-logo-img">
+      </a>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="badge" id="dash-greeting">Hi, <strong id="dash-customer-name">Guest</strong></span>
+        <button onclick="sessionStorage.clear(); window.location.href='login.html';" style="background:none; border:none; color:var(--color-danger); cursor:pointer; font-size:0.85rem; font-weight:600;">Logout</button>
+      </div>
+    </header>
+
+    <!-- Hero Section (Framed Italian Parchment Box & Pizza Media) -->
+    <section class="dashboard-hero">
+      <!-- Framed Hero Parchment Box -->
+      <div class="hero-parchment-box">
+        <!-- Tagline -->
+        <div class="hero-arched-tagline">
+          GOOD PIZZA. GOOD MOOD.
+        </div>
+        
+        <!-- Main Title -->
+        <h1 class="hero-main-title">LOYALTY</h1>
+        
+        <!-- Cursive Subtitle -->
+        <div class="hero-script-subtitle">
+          That Rewards You! <span style="font-size:1.8rem; color:#D25427;">♡</span>
+        </div>
+
+        <!-- Flourish Bullet Divider -->
+        <div class="hero-bullet-flourish">
+          🌿 • EAT • SHARE • SMILE • REPEAT • 🌿
+        </div>
+
+        <!-- Description Text -->
+        <p class="hero-description-text">
+          Join Slice Station Loyalty Program and earn points every time you enjoy your favourite pizza.
+        </p>
+      </div>
+
+      <!-- Right Media: Whole Pizza on Board -->
+      <div class="hero-right-media">
+        <img src="images/hero_pizza_board.jpg" alt="Fresh Neapolitan Pizza on Wooden Board" class="hero-pizza-board-img">
+      </div>
+    </section>
+
+    <!-- Cards Container Grid -->
+    <section class="dashboard-cards-container">
+      <div class="dashboard-cards-grid">
+        
+        <!-- 1. YOUR POINTS CARD (5 Equal Slice Pieces) -->
+        <div class="card points-card-inner">
+          <div class="section-header-accent">YOUR POINTS</div>
+
+          <!-- 5-Slice Wheel SVG Progress Ring -->
+          <div class="wheel-container">
+            <svg class="wheel-svg" viewBox="0 0 160 160" id="wheel-svg">
+              <g stroke="#F4ECE0" stroke-width="3">
+                <path d="M 80 80 L 80 10 A 70 70 0 0 1 146.57 58.37 Z" class="wheel-slice" fill="#D4C6B1" />
+                <path d="M 80 80 L 146.57 58.37 A 70 70 0 0 1 121.15 136.63 Z" class="wheel-slice" fill="#D4C6B1" />
+                <path d="M 80 80 L 121.15 136.63 A 70 70 0 0 1 38.85 136.63 Z" class="wheel-slice" fill="#D4C6B1" />
+                <path d="M 80 80 L 38.85 136.63 A 70 70 0 0 1 13.43 58.37 Z" class="wheel-slice" fill="#D4C6B1" />
+                <path d="M 80 80 L 13.43 58.37 A 70 70 0 0 1 80 10 Z" class="wheel-slice" fill="#D4C6B1" />
+              </g>
+            </svg>
+            <div class="wheel-center-icon">
+              <!-- Slice Station Triangle Emblem -->
+              <svg viewBox="0 0 24 24" fill="none">
+                <polygon points="12,3 3,21 21,21" fill="#143017" />
+                <path d="M12 7 L6 19 L18 19 Z" fill="none" stroke="#E8DFD1" stroke-width="1.2"/>
+                <circle cx="12" cy="13" r="1.5" fill="#C85A28"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Points Numerical Counter -->
+          <div class="points-display-text">
+            <span id="points-current">0</span> / <span id="points-threshold">500</span>
+            <span class="small-pts">points</span>
+          </div>
+
+          <!-- Dotted Leaf Divider -->
+          <div class="dotted-divider-leaf"></div>
+
+          <!-- Total Points Badge -->
+          <div class="badge-dashed-pill">
+            TOTAL POINTS
+          </div>
+
+          <!-- Note -->
+          <p class="points-subnote" id="points-rule-text">
+            Earn 100 points on every eligible order of <strong style="color:var(--color-accent-terracotta);">₹300</strong> or more.
+          </p>
+        </div>
+
+        <!-- 2. YOUR REWARDS CARD -->
+        <div class="card rewards-card-inner">
+          <div class="section-header-accent">YOUR REWARDS</div>
+
+          <img src="images/reward_pizza.jpg" alt="Reward Pizza" class="reward-pizza-img">
+
+          <div class="reward-count-display">
+            <span id="available-rewards-count">0</span> FREE PIZZA
+          </div>
+
+          <p class="reward-rule-subtext" id="reward-rule-display">
+            500 points = 1 Free Regular Pizza
+          </p>
+
+          <!-- Lock Button (Disabled / Active State) -->
+          <button class="btn btn-dark" id="dash-redeem-btn" disabled>
+            🔒 REDEEM
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS SECTION -->
+    <div class="card how-it-works-card">
+      <div class="section-header-accent" style="margin-bottom:24px;">HOW IT WORKS</div>
+
+      <div class="how-it-works-grid">
+        
+        <!-- Step 1 Row -->
+        <div class="how-step-row">
+          <div class="how-step-left">
+            <div class="how-step-icon-badge">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#D25427"><path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z"/></svg>
+            </div>
+            <div>
+              <div class="how-step-title" id="step-1-title">
+                1 ORDER = <span class="highlight-orange">100 POINTS</span>
+              </div>
+              <div class="how-step-sub" id="step-1-sub">
+                Earn 100 points on every eligible order of ₹300 or more.
+              </div>
+            </div>
+          </div>
+          <div class="how-step-right-note">
+            Points will be credited within 15 minutes of delivery & in store dining billing.
+          </div>
+        </div>
+
+        <div style="border-bottom: 1.5px dotted var(--color-border-warm); margin: 6px 0;"></div>
+
+        <!-- Step 2 Row -->
+        <div class="how-step-row">
+          <div class="how-step-left">
+            <div class="how-step-icon-badge" style="background-color:rgba(210,84,39,0.15);">
+              <img src="images/reward_pizza.jpg" style="width:44px; height:44px; border-radius:50%; object-fit:cover;">
+            </div>
+            <div>
+              <div class="how-step-title" id="step-2-title">
+                500 POINTS = <span class="highlight-orange">FREE REGULAR PIZZA</span>
+              </div>
+              <div class="how-step-sub" id="step-2-sub">
+                Redeem 500 points for a Free Regular Pizza.
+              </div>
+            </div>
+          </div>
+          <div class="how-step-right-note how-decorative-banner">
+            <div class="how-banner-script">GOOD PIZZA.</div>
+            <div class="how-banner-main">GREAT PERKS. JUST FOR YOU! 🌿</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Confirmation Modal Popup -->
+    <div class="modal-overlay" id="redeem-modal">
+      <div class="modal-content">
+        <img src="images/reward_pizza.jpg" alt="Pizza Reward" style="width:90px; height:90px; border-radius:50%; margin-bottom:12px; border:3px solid var(--color-cta-orange);">
+        <h3 style="font-size:2rem; color:var(--color-primary-dark-green); margin-bottom:8px;">REDEEM FREE PIZZA?</h3>
+        <p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:20px;" id="redeem-modal-desc">
+          Claim 1 Free Regular Pizza reward voucher!
+        </p>
+        <div style="display:flex; gap:12px;">
+          <button type="button" class="btn btn-outline" id="modal-cancel-btn">Cancel</button>
+          <button type="button" class="btn btn-cta" id="modal-confirm-btn">Redeem Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slim Aesthetic Brush Ribbon Footer -->
+    <footer class="slim-footer-container">
+      <div class="slim-ribbon-banner">
+        <div class="slim-ribbon-text-box">
+          <span class="slim-ribbon-heading">MORE PIZZA. MORE POINTS.</span>
+          <span class="slim-ribbon-script">More happiness. 🌿</span>
+        </div>
+        
+        <!-- BAKED FRESH DAILY Badge -->
+        <div class="slim-stamp-badge">
+          <span class="stamp-top-text">★ BAKED ★</span>
+          <span class="stamp-middle-text">FRESH</span>
+          <span class="stamp-bottom-text">★ DAILY ★</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
