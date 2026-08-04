@@ -3,7 +3,7 @@ import qrcode
 from PIL import Image, ImageDraw
 
 def generate_print_ready_qr():
-    url = "https://loyalty.slicestation.in"
+    url = "https://slicestation.netlify.app/"
     
     # High-resolution QR Code (box_size=30 for 300 DPI ultra-crisp print quality)
     qr = qrcode.QRCode(
