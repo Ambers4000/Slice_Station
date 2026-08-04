@@ -388,13 +388,28 @@
   font-size: 1.4rem;
   letter-spacing: 2px;
   color: var(--color-accent-terracotta);
+  margin-bottom: 2px;
 }
 
 .how-banner-main {
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 2.1rem;
   color: var(--color-primary-dark-green);
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.how-banner-sub {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  color: var(--color-cta-orange);
+  letter-spacing: 1.5px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 /* Slim Aesthetic Ribbon Footer (Centered Text Bar) */
