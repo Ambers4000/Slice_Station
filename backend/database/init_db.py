@@ -13,17 +13,29 @@ from services.auth_service import hash_password
 
 def init_db(app=None):
     def run_init():
+        backend_dir = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))
+        sqlite_fallback = 'sqlite:///' + os.path.join(backend_dir, 'database', 'slicestation.db')
+
         # Ensure SQLite target directory exists if SQLite is being used
-        db_uri = db.engine.url.render_as_string(hide_password=False) if hasattr(db, 'engine') and db.engine else ''
-        if not db_uri and app:
-            db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', '')
+        db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', '') if app else ''
         if db_uri and 'sqlite' in db_uri:
             clean_path = db_uri.split('sqlite:///')[-1]
             if clean_path and clean_path != ':memory:':
                 os.makedirs(os.path.dirname(os.path.abspath(clean_path)), exist_ok=True)
 
-        # Create all tables defined in SQLAlchemy models
-        db.create_all()
+        try:
+            db.create_all()
+        except Exception as conn_err:
+            print(f"[WARNING] Primary database connection failed ({conn_err}). Falling back to SQLite database.", file=sys.stderr)
+            sqlite_db_path = sqlite_fallback.replace('sqlite:///', '')
+            os.makedirs(os.path.dirname(os.path.abspath(sqlite_db_path)), exist_ok=True)
+            if app:
+                app.config['SQLALCHEMY_DATABASE_URI'] = sqlite_fallback
+            try:
+                db.engine.dispose()
+            except Exception:
+                pass
+            db.create_all()
 
         # Seed initial loyalty rules if none exist
         if not LoyaltyRule.query.first():

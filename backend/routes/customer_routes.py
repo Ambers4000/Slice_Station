@@ -1,9 +1,10 @@
 import re
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, current_app
 from models import db
 from models.customer import Customer
 from models.loyalty_rule import LoyaltyRule
 from services.loyalty_service import get_active_loyalty_rules
+from database.init_db import init_db
 
 customer_bp = Blueprint('customer', __name__, url_prefix='/api/customer')
 
@@ -31,7 +32,7 @@ def authenticate_customer():
             customer = Customer.query.filter_by(mobile=clean_mobile).first()
         except Exception:
             db.session.rollback()
-            db.create_all()
+            init_db(current_app)
             customer = Customer.query.filter_by(mobile=clean_mobile).first()
 
         if customer:
