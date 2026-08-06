@@ -26,6 +26,15 @@ def create_app():
     app.register_blueprint(customer_bp)
     app.register_blueprint(admin_bp)
 
+    # Health Check endpoint for Render & Uptime Monitoring
+    @app.route('/api/health')
+    def health_check():
+        return {
+            "status": "healthy",
+            "service": "slicestation-backend",
+            "version": "1.0.0"
+        }, 200
+
     # Serve Frontend static files for local testing
     @app.route('/')
     def serve_index():
@@ -37,10 +46,15 @@ def create_app():
             return send_from_directory(frontend_folder, path)
         return send_from_directory(frontend_folder, 'index.html')
 
+    @app.errorhandler(500)
+    def internal_server_error(e):
+        return {"error": "Internal Server Error", "message": str(e)}, 500
+
     # Initialize DB & Seed Data
     init_db(app)
 
     return app
+
 
 app = create_app()
 

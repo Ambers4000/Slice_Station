@@ -28,3 +28,8 @@ class Config:
             SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace("?ssl-mode=REQUIRED", "").replace("&ssl-mode=REQUIRED", "").replace("?ssl-mode=REQUIRED", "").replace("ssl-mode=REQUIRED", "")
         
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        "pool_pre_ping": True,
+        "pool_recycle": 280,
+    }
+
