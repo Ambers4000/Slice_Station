@@ -69,23 +69,22 @@ function renderDashboardUI(customer, rules) {
     ruleBadgeText.innerHTML = `Earn ${pointsEarned} points on every eligible order of <strong style="color:var(--color-accent-terracotta);">₹${minPurchase}</strong> or more.`;
   }
 
-  // 4. Your Rewards Card
+  // 4. Your Rewards Card (Calculate total free pizzas available from points + extra vouchers)
+  const totalFreePizzas = Math.floor((customer.current_points || 0) / threshold) + (customer.available_rewards || 0);
+
   const rewardCountEl = document.getElementById('available-rewards-count');
-  if (rewardCountEl) rewardCountEl.innerText = customer.available_rewards || 0;
+  if (rewardCountEl) rewardCountEl.innerText = totalFreePizzas;
 
   const rewardRuleDisplay = document.getElementById('reward-rule-display');
   if (rewardRuleDisplay) rewardRuleDisplay.innerText = `${threshold} points = 1 ${rewardName}`;
 
-  // Redeem Button State (Keep dark style matching Image 2!)
+  // Redeem Button State
   const redeemBtn = document.getElementById('dash-redeem-btn');
   if (redeemBtn) {
-    const isEligibleToRedeem = (customer.available_rewards > 0) || (customer.current_points >= threshold);
-    if (isEligibleToRedeem) {
+    if (totalFreePizzas > 0) {
       redeemBtn.disabled = false;
       redeemBtn.className = 'btn btn-dark';
-      redeemBtn.innerText = customer.available_rewards > 0
-        ? `🎁 CLAIM FREE PIZZA (${customer.available_rewards})`
-        : '🎁 REDEEM FREE PIZZA';
+      redeemBtn.innerText = `🎁 CLAIM FREE PIZZA (${totalFreePizzas})`;
     } else {
       redeemBtn.disabled = true;
       redeemBtn.className = 'btn btn-dark';

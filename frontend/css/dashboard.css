@@ -387,13 +387,13 @@
   font-family: var(--font-heading);
   font-size: 1.4rem;
   letter-spacing: 2px;
-  color: var(--color-accent-terracotta);
+  color: var(--color-primary-dark-green);
   margin-bottom: 2px;
 }
 
 .how-banner-main {
   font-family: var(--font-heading);
-  font-size: 2.1rem;
+  font-size: 1.4rem;
   color: var(--color-primary-dark-green);
   letter-spacing: 1.5px;
   line-height: 1;
