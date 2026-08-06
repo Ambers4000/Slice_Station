@@ -17,8 +17,14 @@ class Config:
         'DATABASE_URL', 
         'sqlite:///' + os.path.join(backend_dir, 'database', 'slicestation.db')
     )
-    # Fix postgresql:// uri if provided by hosting services (Render/Heroku)
+    # Fix database URI scheme prefixes if provided by hosting services (Render/Heroku/Railway)
     if SQLALCHEMY_DATABASE_URI.startswith("postgres://"):
         SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace("postgres://", "postgresql://", 1)
+    elif SQLALCHEMY_DATABASE_URI.startswith("mysql://") or SQLALCHEMY_DATABASE_URI.startswith("mysql+pymysql://"):
+        if SQLALCHEMY_DATABASE_URI.startswith("mysql://"):
+            SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace("mysql://", "mysql+pymysql://", 1)
+        # Remove unsupported ssl-mode query param from Aiven URLs for PyMySQL
+        if "?ssl-mode=" in SQLALCHEMY_DATABASE_URI or "&ssl-mode=" in SQLALCHEMY_DATABASE_URI:
+            SQLALCHEMY_DATABASE_URI = SQLALCHEMY_DATABASE_URI.replace("?ssl-mode=REQUIRED", "").replace("&ssl-mode=REQUIRED", "").replace("?ssl-mode=REQUIRED", "").replace("ssl-mode=REQUIRED", "")
         
     SQLALCHEMY_TRACK_MODIFICATIONS = False
