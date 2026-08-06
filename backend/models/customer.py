@@ -1,6 +1,13 @@
 from datetime import datetime
 from . import db
 
+def safe_strftime(dt):
+    if not dt:
+        return None
+    if isinstance(dt, datetime):
+        return dt.strftime('%Y-%m-%d %H:%M:%S')
+    return str(dt)
+
 class Customer(db.Model):
     __tablename__ = 'customers'
 
@@ -21,6 +28,7 @@ class Customer(db.Model):
             'current_points': self.current_points,
             'available_rewards': self.available_rewards,
             'status': self.status,
-            'created_at': self.created_at.strftime('%Y-%m-%d %H:%M:%S') if self.created_at else None,
-            'updated_at': self.updated_at.strftime('%Y-%m-%d %H:%M:%S') if self.updated_at else None
+            'created_at': safe_strftime(self.created_at),
+            'updated_at': safe_strftime(self.updated_at)
         }
+

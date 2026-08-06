@@ -5,7 +5,13 @@
 // Replace 'https://slicestation-backend.onrender.com' with your actual Render deployment URL after creating your service
 const RENDER_BACKEND_URL = 'https://slicestation-backend.onrender.com/api';
 
-const API_BASE_URL = window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
+const isLocalHost = window.location.origin.includes('localhost') || 
+                    window.location.origin.includes('127.0.0.1') || 
+                    window.location.origin.includes('192.168.') || 
+                    window.location.origin.includes('10.') || 
+                    window.location.protocol === 'file:';
+
+const API_BASE_URL = isLocalHost
   ? 'http://127.0.0.1:5000/api'
   : (window.location.origin.includes('onrender.com') ? '/api' : RENDER_BACKEND_URL);
 
@@ -32,10 +38,17 @@ class ApiService {
 
     try {
       const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
-      const data = await response.json();
+      
+      let data;
+      try {
+        data = await response.json();
+      } catch (jsonErr) {
+        data = { error: `Server error (${response.status} ${response.statusText})` };
+      }
 
       if (!response.ok) {
-        throw new Error(data.error || `HTTP error! Status: ${response.status}`);
+        const errorMsg = data.message || data.error || `HTTP error! Status: ${response.status}`;
+        throw new Error(errorMsg);
       }
 
       return data;

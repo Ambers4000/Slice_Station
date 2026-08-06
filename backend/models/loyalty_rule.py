@@ -1,6 +1,13 @@
 from datetime import datetime
 from . import db
 
+def safe_strftime(dt):
+    if not dt:
+        return None
+    if isinstance(dt, datetime):
+        return dt.strftime('%Y-%m-%d %H:%M:%S')
+    return str(dt)
+
 class LoyaltyRule(db.Model):
     __tablename__ = 'loyalty_rules'
 
@@ -17,5 +24,6 @@ class LoyaltyRule(db.Model):
             'points_per_purchase': self.points_per_purchase,
             'reward_threshold': self.reward_threshold,
             'reward_name': self.reward_name,
-            'updated_at': self.updated_at.strftime('%Y-%m-%d %H:%M:%S') if self.updated_at else None
+            'updated_at': safe_strftime(self.updated_at)
         }
+

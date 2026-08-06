@@ -2,7 +2,13 @@ from models import db
 from models.loyalty_rule import LoyaltyRule
 
 def get_active_loyalty_rules():
-    rule = LoyaltyRule.query.first()
+    try:
+        rule = LoyaltyRule.query.first()
+    except Exception:
+        db.session.rollback()
+        db.create_all()
+        rule = LoyaltyRule.query.first()
+
     if not rule:
         # Default rules if none exists
         rule = LoyaltyRule(
