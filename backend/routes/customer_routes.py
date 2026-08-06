@@ -115,11 +115,14 @@ def redeem_reward():
         rules = get_active_loyalty_rules()
         threshold = rules.get('reward_threshold', 500)
 
-        # Allow redemption if customer has available reward vouchers OR enough points
-        if customer.available_rewards > 0:
-            customer.available_rewards -= 1
-        elif customer.current_points >= threshold:
+        # Allow converting points to rewards OR claiming available rewards
+        if customer.current_points >= threshold:
             customer.current_points -= threshold
+            customer.available_rewards += 1
+            msg = f'{threshold} points successfully converted to 1 Free Pizza reward for {customer.name}!'
+        elif customer.available_rewards > 0:
+            customer.available_rewards -= 1
+            msg = f'Free Pizza reward claimed successfully for {customer.name}!'
         else:
             return jsonify({
                 'error': f'Insufficient points or rewards. You need at least {threshold} points or an available free pizza to redeem.'
@@ -128,7 +131,7 @@ def redeem_reward():
         db.session.commit()
 
         return jsonify({
-            'message': f'Free Pizza claimed successfully for {customer.name}!',
+            'message': msg,
             'customer': customer.to_dict(),
             'rules': rules
         }), 200

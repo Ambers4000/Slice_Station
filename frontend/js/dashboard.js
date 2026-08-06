@@ -174,7 +174,10 @@ function setupRedeemModal() {
 
       renderDashboardUI(data.customer, data.rules);
 
-      ApiService.showToast('🎉 Free Pizza Reward Redeemed Successfully!', 'success');
+      if (typeof triggerPartyPopper === 'function') {
+        triggerPartyPopper();
+      }
+      ApiService.showToast(data.message || '🎉 Free Pizza Reward Redeemed Successfully!', 'success');
 
     } catch (error) {
       ApiService.showToast(error.message || 'Failed to redeem reward', 'error');
